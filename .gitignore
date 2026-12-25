@@ -1,0 +1,9 @@
+node_modules/
+.hyperframes/
+renders/
+*.mp4
+*.mov
+*.wav
+.env
+.env.*
+.DS_Store

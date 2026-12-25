@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:"Ana Playfair";src:url(AnaPlayfair.ttf)}
+@font-face{font-family:"Ana Montserrat";src:url(AnaMontserrat.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#5a1420}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#5a1420}
+.s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px;gap:44px}
+#a{background:#5a1420;color:#f6ecdc}#b{background:#f6ecdc;color:#5a1420}
+h1{font:150px/1.08 "Ana Playfair"}
+.w{display:block}
+.r{height:8px;width:300px;background:#b99a5b;transform-origin:left}
+p{font:46px/1.35 "Ana Montserrat"}
+.i{font:72px/1.2 "Ana Playfair";padding:34px 0;border-bottom:3px solid #b5573a}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+<div id="a" class="s clip" data-start="0" data-duration="2.6" data-track-index="0"><h1><span class="w">Seu editor</span><span class="w">de reels</span><span class="w">está pronto</span></h1><div class="r"></div><p>TESTE DE INSTALAÇÃO</p></div>
+<div id="b" class="s clip" data-start="2.6" data-duration="3.4" data-track-index="0"><div class="i">Textos animados</div><div class="i">Legendas em movimento</div><div class="i">Transições rápidas</div></div>
+</div><script>
+const tl=gsap.timeline({paused:true});
+tl.fromTo("#a .w",{y:90,opacity:0},{y:0,opacity:1,duration:.5,stagger:.15,ease:"power4.out"},0)
+.fromTo(".r",{scaleX:0},{scaleX:1,duration:.6,ease:"power3.out"},.6)
+.fromTo("#a p",{opacity:0},{opacity:1,duration:.4},.9)
+.fromTo("#b .i",{x:-120,opacity:0},{x:0,opacity:1,duration:.5,stagger:.35,ease:"power4.out"},2.65);
+window.__timelines=window.__timelines||{};window.__timelines["main"]=tl;
+</script></body></html>
